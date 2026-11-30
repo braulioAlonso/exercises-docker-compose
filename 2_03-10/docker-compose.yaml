@@ -1,0 +1,11 @@
+services:
+  backend:
+    image: braulioll/backend:latest
+    ports:
+      - "8080:8080"
+    container_name: cnt-backend
+  frontend:
+    image: braulioll/frontend:latest
+    ports:
+      - "5001:5001"
+    container_name: cnt-frontend
