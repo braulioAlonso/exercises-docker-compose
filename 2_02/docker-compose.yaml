@@ -1,0 +1,7 @@
+services:
+  web_service_command:
+    image: devopsdockeruh/simple-web-service
+    ports:
+      - "8080:8080"
+    command: server
+    container_name: web_service
