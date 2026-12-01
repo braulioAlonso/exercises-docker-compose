@@ -1,6 +1,14 @@
 services:
+  db:
+    image: postgres:18
+    container_name: db_backend
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
   redis:
     image: redis
+    ports:
+      - "6379:6379"
     container_name: cnt-redis
   backend:
     image: braulioll/backend:latest
@@ -9,9 +17,18 @@ services:
     container_name: cnt-backend
     environment:
       REDIS_HOST: redis
+      REDIS_PORT: 6379
+      POSTGRES_HOST: db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DATABASE: postgres
     restart: unless-stopped
+    depends_on:
+      - db
   frontend:
     image: braulioll/frontend:latest
     ports:
       - "5001:5001"
     container_name: cnt-frontend
+    depends_on:
+      - db
