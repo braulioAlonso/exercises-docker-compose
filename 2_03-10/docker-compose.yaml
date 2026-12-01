@@ -1,8 +1,6 @@
 services:
   redis:
     image: redis
-    ports:
-      - "6379:6379"
     container_name: cnt-redis
   backend:
     image: braulioll/backend:latest
@@ -11,7 +9,6 @@ services:
     container_name: cnt-backend
     environment:
       REDIS_HOST: redis
-      REDIS_PORT: 6379
     restart: unless-stopped
   frontend:
     image: braulioll/frontend:latest
