@@ -1,13 +1,9 @@
 services:
   frontend:
     image: braulioll/frontend:latest
-    ports:
-      - "5001:5001"
     container_name: cnt-frontend
   backend:
     image: braulioll/backend:latest
-    ports:
-      - "8080:8080"
     container_name: cnt-backend
     environment:
       - REDIS_HOST=redis
@@ -20,8 +16,6 @@ services:
     restart: unless-stopped
   redis:
     image: redis
-    ports:
-      - "6379:6379"
     container_name: cnt-redis
   db:
     image: postgres:18
