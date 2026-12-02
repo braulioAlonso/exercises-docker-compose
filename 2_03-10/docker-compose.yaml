@@ -1,17 +1,9 @@
 services:
-  db:
-    image: postgres:18
-    container_name: db_backend
-    restart: unless-stopped
-    environment:
-      POSTGRES_PASSWORD: postgres
-    volumes:
-      - ./database:/var/lib/postgresql
-  redis:
-    image: redis
+  frontend:
+    image: braulioll/frontend:latest
     ports:
-      - "6379:6379"
-    container_name: cnt-redis
+      - "5001:5001"
+    container_name: cnt-frontend
   backend:
     image: braulioll/backend:latest
     ports:
@@ -25,12 +17,25 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DATABASE: postgres
     restart: unless-stopped
-    depends_on:
-      - db
-  frontend:
-    image: braulioll/frontend:latest
+  redis:
+    image: redis
     ports:
-      - "5001:5001"
-    container_name: cnt-frontend
+      - "6379:6379"
+    container_name: cnt-redis
+  db:
+    image: postgres:18
+    container_name: db_backend
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./database:/var/lib/postgresql
+  nginx:
+    image: nginx
+    ports: 
+      - 8000:80
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
     depends_on:
-      - db
+      - frontend
+      - backend
